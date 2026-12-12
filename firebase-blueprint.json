@@ -1,0 +1,652 @@
+{
+  "entities": {
+    "SiteSection": {
+      "title": "SiteSection",
+      "description": "Editable configuration and copy for a named section of the Aquelarte website.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier matching the section key."
+        },
+        "sectionKey": {
+          "type": "string",
+          "enum": ["hero", "manifesto", "huella", "cartografia", "voces", "transparency", "contact", "afiche", "collections_meta"],
+          "description": "Website section identifier."
+        },
+        "content": {
+          "type": "object",
+          "description": "Structured section content fields."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who last updated the section."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": ["id", "sectionKey", "content", "updatedBy", "updatedAt"]
+    },
+    "WorkLineDoc": {
+      "title": "WorkLineDoc",
+      "description": "Editable work line card and photo in Qué Hacemos.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "shortDesc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "includes": {
+          "type": "array",
+          "description": "List of bullet items included in this work line."
+        },
+        "developedWith": {
+          "type": "array",
+          "description": "List of collaborator types."
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "bgClass": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "badgeText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "photoCaption": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "number", "title", "shortDesc", "includes", "developedWith", "color", "bgClass", "badgeText", "photoUrl", "photoCaption", "order", "updatedBy", "updatedAt"]
+    },
+    "ExperienceDoc": {
+      "title": "ExperienceDoc",
+      "description": "Editable cultural experience card displayed in Experiencias Vivas.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "categoryTag": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "lineId": {
+          "type": "string",
+          "enum": ["creacion", "circulacion", "lectura", "editorial", "gestion"]
+        },
+        "lineName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "formatDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "targetAudience": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "potentialHosts": {
+          "type": "array",
+          "description": "List of potential host spaces."
+        },
+        "actionType": {
+          "type": "string",
+          "enum": ["contract", "participate", "both", "none"]
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "secondaryPhotoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "photoAlt": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "layoutSlot": {
+          "type": "string",
+          "enum": ["featured", "spotlight", "card", "wide", "bottom"]
+        },
+        "themeColor": {
+          "type": "string",
+          "enum": ["violeta", "rosa", "verde", "crema"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "hasDetailModal": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "categoryTag", "lineId", "lineName", "formatDescription", "targetAudience", "potentialHosts", "actionType", "photoUrl", "secondaryPhotoUrl", "photoAlt", "ctaLabel", "layoutSlot", "themeColor", "active", "hasDetailModal", "order", "updatedBy", "updatedAt"]
+    },
+    "NoticiaDoc": {
+      "title": "NoticiaDoc",
+      "description": "Editable announcement, open call, or cultural opportunity.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "enum": ["convocatoria", "novedad", "relevante"]
+        },
+        "categoryLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["abierta", "proximamente", "cerrada", "permanente"]
+        },
+        "statusLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "content": {
+          "type": "array",
+          "description": "Array of body paragraphs."
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "ctaAction": {
+          "type": "string",
+          "enum": ["form", "whatsapp", "link", "contact"]
+        },
+        "ctaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "category", "categoryLabel", "status", "statusLabel", "date", "summary", "content", "ctaLabel", "ctaAction", "ctaUrl", "published", "order", "updatedBy", "updatedAt"]
+    },
+    "AllyDoc": {
+      "title": "AllyDoc",
+      "description": "Partner or ally logo displayed in Aliados.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "maxClass": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "noMultiply": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "src", "alt", "maxClass", "noMultiply", "active", "order", "updatedBy", "updatedAt"]
+    },
+    "StimulusDoc": {
+      "title": "StimulusDoc",
+      "description": "Grant, training, or institutional milestone displayed in Estímulos & Memorias.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "year": {
+          "type": "number"
+        },
+        "pillar": {
+          "type": "string",
+          "enum": ["estimulos", "formacion", "redes", "consolidacion"]
+        },
+        "pillarLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "program": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "year", "pillar", "pillarLabel", "program", "title", "description", "featured", "order", "updatedBy", "updatedAt"]
+    },
+    "ArchiveItemDoc": {
+      "title": "ArchiveItemDoc",
+      "description": "Photographic memory entry displayed in El archivo vivo.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "place": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "year": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "src", "caption", "place", "year", "order", "updatedBy", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Compressed custom image asset uploaded via the Admin dashboard.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/webp", "image/png", "image/jpeg"]
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 300000
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "uploadedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "mimeType", "dataUrl", "width", "height", "uploadedBy", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Verified editor or owner allowed to manage Aquelarte content.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "editor"]
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "inviteId", "createdAt"]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "Pre-authorized teammate email invitation for Admin access.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["editor"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "invitedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "email", "name", "role", "active", "invitedBy", "createdAt"]
+    },
+    "ConvocatoriaSubmission": {
+      "title": "ConvocatoriaSubmission",
+      "description": "Public registration or inquiry submitted for a specific open call in Actualidad y oportunidades.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "noticiaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "noticiaTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contactInfo": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "territory": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "collective": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["nueva", "revisada", "archivada"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "noticiaId", "noticiaTitle", "fullName", "contactInfo", "territory", "collective", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/SiteSection" },
+      "description": "Editable section content blocks for the public website."
+    },
+    "/work_lines/{lineId}": {
+      "schema": { "$ref": "#/entities/WorkLineDoc" },
+      "description": "The five cultural work lines of Aquelarte."
+    },
+    "/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/ExperienceDoc" },
+      "description": "Cultural experiences catalog and collage cards."
+    },
+    "/noticias/{noticiaId}": {
+      "schema": { "$ref": "#/entities/NoticiaDoc" },
+      "description": "Open calls, announcements, and cultural opportunities."
+    },
+    "/allies/{allyId}": {
+      "schema": { "$ref": "#/entities/AllyDoc" },
+      "description": "Partner logos shown in the Aliados section."
+    },
+    "/stimuli/{stimulusId}": {
+      "schema": { "$ref": "#/entities/StimulusDoc" },
+      "description": "Awards, grants, and institutional milestones by year."
+    },
+    "/archive_items/{itemId}": {
+      "schema": { "$ref": "#/entities/ArchiveItemDoc" },
+      "description": "Photographic gallery entries in Archivo Vivo."
+    },
+    "/media_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Compressed custom images uploaded through the Admin dashboard."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Registered administrator accounts."
+    },
+    "/admin_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/AdminInvite" },
+      "description": "Team email invitations to grant Admin access."
+    },
+    "/convocatoria_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ConvocatoriaSubmission" },
+      "description": "Public registrations submitted for published convocatorias and opportunities."
+    }
+  }
+}

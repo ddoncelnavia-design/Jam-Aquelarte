@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" fill="none" stroke="currentColor">
+  <!-- Outer Celestial Ring -->
+  <circle cx="350" cy="350" r="330" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.4" />
+  <circle cx="350" cy="350" r="310" stroke-width="1" opacity="0.6" />
+  <circle cx="350" cy="350" r="270" stroke-width="0.75" stroke-dasharray="1 4" opacity="0.5" />
+  
+  <!-- Sacred Geometry Chords -->
+  <polygon points="350,40 618,505 82,505" stroke-width="1" opacity="0.35" />
+  <polygon points="350,660 82,195 618,195" stroke-width="1" opacity="0.35" />
+  
+  <!-- Central Lunar Core -->
+  <circle cx="350" cy="350" r="140" stroke-width="1.5" />
+  <path d="M350,210 A140,140 0 0,0 350,490 A110,140 0 0,1 350,210 Z" fill="currentColor" fill-opacity="0.12" stroke-width="1" />
+  
+  <!-- Ray Lines -->
+  <line x1="350" y1="20" x2="350" y2="120" stroke-width="1.5" />
+  <line x1="350" y1="580" x2="350" y2="680" stroke-width="1.5" />
+  <line x1="20" y1="350" x2="120" y2="350" stroke-width="1.5" />
+  <line x1="580" y1="350" x2="680" y2="350" stroke-width="1.5" />
+  
+  <line x1="116" y1="116" x2="187" y2="187" stroke-width="1" />
+  <line x1="513" y1="513" x2="584" y2="584" stroke-width="1" />
+  <line x1="116" y1="584" x2="187" y2="513" stroke-width="1" />
+  <line x1="513" y1="187" x2="584" y2="116" stroke-width="1" />
+  
+  <!-- Delicate Dots -->
+  <circle cx="350" cy="80" r="4" fill="currentColor" />
+  <circle cx="350" cy="620" r="4" fill="currentColor" />
+  <circle cx="80" cy="350" r="4" fill="currentColor" />
+  <circle cx="620" cy="350" r="4" fill="currentColor" />
+  <circle cx="350" cy="350" r="8" fill="currentColor" />
+</svg>

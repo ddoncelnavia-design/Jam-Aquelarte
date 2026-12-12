@@ -1,0 +1,6 @@
+{
+  "name": "Fundación Cultural Aquelarte",
+  "description": "Organización cultural nacida en Cali, Colombia. Literatura, oralidad, palabra, cuerpo, mediación, memoria y gestión comunitaria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aquelarte-violeta: #303069;
+  --color-aquelarte-rosa: #893B68;
+  --color-aquelarte-verde: #003909;
+  --color-aquelarte-mostaza: #D8982A;
+  --color-aquelarte-crema: #FFEFE0;
+  --color-aquelarte-gris: #EEEDED;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-aquelarte-crema);
+    color: #1c1a24;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Monumental Display Editorial Typography */
+.text-poster-xl {
+  font-size: clamp(4.5rem, 14vw, 15rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.text-poster {
+  font-size: clamp(3.2rem, 9.5vw, 10.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.text-monumental {
+  font-size: clamp(3rem, 7.5vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.text-editorial-xl {
+  font-size: clamp(2.2rem, 5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.text-editorial-lg {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+
+/* Subtle archival paper texture */
+.paper-grain {
+  background-image: radial-gradient(rgba(48, 48, 105, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.paper-grain-dark {
+  background-image: radial-gradient(rgba(255, 239, 224, 0.06) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Atmospheric diffuse brand halos */
+.halo-violeta {
+  background: radial-gradient(circle at 50% 50%, rgba(48, 48, 105, 0.35) 0%, rgba(48, 48, 105, 0) 70%);
+}
+
+.halo-rosa {
+  background: radial-gradient(circle at 50% 50%, rgba(137, 59, 104, 0.30) 0%, rgba(137, 59, 104, 0) 70%);
+}
+
+.halo-verde {
+  background: radial-gradient(circle at 50% 50%, rgba(0, 57, 9, 0.35) 0%, rgba(0, 57, 9, 0) 70%);
+}
+
+.halo-mostaza {
+  background: radial-gradient(circle at 50% 50%, rgba(216, 152, 42, 0.30) 0%, rgba(216, 152, 42, 0) 70%);
+}
+
+/* Organic Masks and Non-Rectangular Shapes */
+.clip-arch {
+  clip-path: ellipse(75% 100% at 50% 0%);
+}
+
+.clip-lunar-crescent {
+  clip-path: ellipse(65% 100% at 35% 50%);
+}
+
+.mask-fade-bottom {
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+.mask-fade-top {
+  mask-image: linear-gradient(to top, black 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 65%, transparent 100%);
+}
+
+.mask-radial {
+  mask-image: radial-gradient(circle at center, black 50%, transparent 95%);
+  -webkit-mask-image: radial-gradient(circle at center, black 50%, transparent 95%);
+}
+
+/* Blur to focus cinematic transition */
+.blur-cinematic {
+  filter: blur(16px);
+  transition: filter 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blur-cinematic:hover {
+  filter: blur(0px);
+  transform: scale(1.02);
+}
+
+/* Editorial hairline rules */
+.border-hairline {
+  border-color: rgba(48, 48, 105, 0.15);
+}
+
+.border-hairline-light {
+  border-color: rgba(255, 239, 224, 0.18);
+}
+
+
+
